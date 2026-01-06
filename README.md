@@ -1,59 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# IFosed - InFormatika untan Opinionated Skripsi EDitor
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+IFosed (InFormatika untan Opinionated Skripsi EDitor) adalah aplikasi berbasis web yang dirancang untuk membuat skripsi berdasarkan FORMAT SKRIPSI INFORMATIKA UNTAN dengan fitur penyuntingan langsung dan pratinjau real-time.
 
-## About Laravel
+## Mengapa IFosed?
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+IFosed hadir untuk menjawab berbagai masalah klasik yang sering dihadapi mahasiswa saat menyusun skripsi menggunakan pengolah kata konvensional, antara lain:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Penomoran Halaman yang Rumit**: Mengotomatisasi perpindahan format nomor halaman (Romawi ke Angka) antar bab dan bagian tanpa perlu pusing dengan *section breaks*.
+- **Kekeliruan Caption Gambar & Tabel**: Menjamin penomoran caption (misal: Gambar 4.1) tetap menggunakan angka arab meskipun berada di Bab yang menggunakan nomor Romawi (Bab IV).
+- **Daftar Gambar & Tabel Otomatis**: Menghasilkan daftar gambar dan tabel yang selalu sinkron, teratur, dan sesuai dengan urutan kemunculannya di dokumen.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+- **Manajemen Proyek Terstruktur**: Kelola skripsi Anda dalam struktur Proyek, Bab (Chapter), dan Bagian (Section).
+- **Rich Text Editor**: Editor berbasis Tiptap untuk pengalaman penyuntingan teks yang intuitif dan kaya fitur.
+- **Live Preview**: Lihat perubahan dokumen Anda secara real-time dengan tampilan yang mendekati hasil cetak (Wysiwyg).
+- **Formulir Khusus**: Tersedia formulir khusus untuk elemen dokumen standar seperti Lembar Pernyataan, Lembar Pengesahan, Abstrak, Cover.
+- **Autentikasi Pengguna**: Sistem login dan registrasi yang aman menggunakan Laravel Breeze.
+- **Desain Responsif**: Antarmuka modern yang dibangun dengan Tailwind CSS dan Vue.js.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Prasyarat
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pastikan Anda telah menginstal perangkat lunak berikut di mesin Anda:
 
-## Laravel Sponsors
+- PHP 8.2 atau lebih tinggi
+- Composer
+- Node.js & pnpm
+- Database (SQLite didukung secara default)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Memulai (Getting Started)
 
-### Premium Partners
+### 1. Clone Repositori
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/username/ifosed.git
+cd ifosed
+```
 
-## Contributing
+### 2. Inisialisasi Proyek
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Anda dapat menggunakan perintah setup cepat yang sudah disediakan:
 
-## Code of Conduct
+```bash
+composer run setup
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+*Perintah di atas akan menjalankan: composer install, copy .env, key:generate, migrate, pnpm install, dan pnpm build.*
 
-## Security Vulnerabilities
+#### Inisialisasi Manual (Jika diperlukan)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jika Anda ingin menjalankan langkah-langkah secara manual:
 
-## License
+```bash
+# Instal dependensi PHP
+composer install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Salin file environment
+cp .env.example .env
+
+# Generate application key
+php artisan key:generate
+
+# Jalankan migrasi database
+# Pastikan database sudah terkonfigurasi di .env
+php artisan migrate
+
+# Instal dependensi JavaScript
+pnpm install
+```
+
+### 3. Menjalankan Aplikasi
+
+Untuk menjalankan server pengembangan (backend & frontend secara bersamaan):
+
+```bash
+composer run skripsi
+```
+
+Atau secara terpisah:
+
+```bash
+# Terminal 1 (Backend)
+php artisan serve
+
+# Terminal 2 (Frontend)
+pnpm dev
+```
+
+Aplikasi dapat diakses melalui `http://localhost:8000`.
+
+## Tech Stack
+
+- **Backend**: [Laravel 12](https://laravel.com)
+- **Frontend**: [Vue 3](https://vuejs.org) dengan [Inertia.js](https://inertiajs.com)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com)
+- **Editor**: [Tiptap](https://tiptap.dev)
+- **Document Processing**: [PHPWord](https://github.com/PHPOffice/PHPWord)
+
+## Pengguna Testing
+
+Anda dapat menggunakan akun berikut untuk mencoba aplikasi (jika sudah menjalankan seeder):
+- **Email**: `test@g.c`
+- **Password**: `12345678`
+
+---
+Dibuat dengan ❤️ untuk kemudahan penulisan skripsi.

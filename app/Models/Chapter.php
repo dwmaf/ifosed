@@ -8,7 +8,7 @@ use App\Models\Section;
 
 class Chapter extends Model
 {
-    protected $fillable = ['project_id', 'title', 'order_index'];
+    protected $fillable = ['project_id', 'title', 'order_index', 'content'];
 
     public function project()
     {
